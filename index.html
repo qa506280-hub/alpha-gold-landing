@@ -90,9 +90,36 @@ h3.license-title{font-family:'Fraunces',serif; font-weight:500; font-size:1.1rem
 
 footer{background:var(--ink); color:rgba(244,239,227,.55); text-align:center; padding:28px 0; font-size:.78rem;}
 
+.section-form{background:var(--paper);}
+.form-intro{font-size:1.02rem; color:var(--ink-soft); max-width:600px; margin-bottom:26px;}
+.form-card{max-width:620px; background:#fff; border:1px solid var(--line); border-radius:10px; padding:32px 28px;}
+.field{margin-bottom:24px; border:none;}
+.field-label{display:block; font-weight:600; font-size:.95rem; margin-bottom:10px; padding:0;}
+.req{color:#b3261e;}
+.field input[type=text],.field input[type=tel]{width:100%; padding:12px 14px; border:1px solid var(--line); border-radius:6px; font:inherit; font-size:1rem; background:var(--paper); color:var(--ink);}
+.field input[type=text]:focus,.field input[type=tel]:focus{outline:2px solid var(--navy); outline-offset:1px; border-color:var(--navy);}
+.opt{display:flex; align-items:flex-start; gap:10px; padding:7px 0; cursor:pointer; font-size:.95rem; color:var(--ink-soft);}
+.opt input{margin-top:4px; flex:0 0 auto; width:16px; height:16px; accent-color:var(--navy);}
+.hint{font-size:.84rem; color:var(--ink-soft); margin:-4px 0 10px;}
+.btn-submit{width:100%; border:none; cursor:pointer; font-family:inherit; font-size:1rem;}
+.btn-submit[disabled]{opacity:.55; cursor:default;}
+.privacy{margin-top:14px; font-size:.8rem; color:var(--ink-soft); text-align:center;}
+.form-msg{margin-top:16px; font-size:.92rem; padding:12px 14px; border-radius:6px; display:none;}
+.form-msg.show{display:block;}
+.form-msg.err{background:#fdecea; color:#7f1d1d; border:1px solid #f3c2bd;}
+.form-fallback{display:none; margin-top:16px; padding:18px; border:1px solid var(--line); border-radius:6px; background:var(--cream); text-align:center;}
+.form-fallback.show{display:block;}
+.form-fallback p{font-size:.9rem; color:var(--ink-soft); margin-bottom:14px;}
+.form-success{display:none; text-align:center; padding:18px 0;}
+.form-success.show{display:block;}
+.form-success h3{font-family:'Fraunces',serif; font-weight:500; font-size:1.4rem; margin-bottom:10px;}
+.form-success p{color:var(--ink-soft); margin-bottom:22px;}
+.hp{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;}
+
 @media(max-width:560px){
   section{padding:48px 0;}
   .hero{padding:60px 0 56px;}
+  .form-card{padding:24px 18px;}
 }
 </style>
 </head>
@@ -117,7 +144,8 @@ footer{background:var(--ink); color:rgba(244,239,227,.55); text-align:center; pa
       <span>Thị trường không chờ ai, và khoảng cách giữa người có phương pháp với người chưa có, mỗi ngày lại rộng thêm một chút.</span>
     </p>
     <div class="btn-row">
-      <a class="btn btn-primary" href="https://zalo.me/84986357807" target="_blank" rel="noopener">Nhắn Zalo ngay</a>
+      <a class="btn btn-primary" href="#dang-ky">Đăng ký tư vấn miễn phí</a>
+      <a class="btn btn-ghost" href="https://zalo.me/84986357807" target="_blank" rel="noopener">Nhắn Zalo ngay</a>
       <a class="btn btn-ghost" href="tel:0986357807">Gọi ngay: 0986.357.807</a>
     </div>
   </div>
@@ -213,11 +241,93 @@ footer{background:var(--ink); color:rgba(244,239,227,.55); text-align:center; pa
   </div>
 </section>
 
-<section class="cta-final" id="dang-ky">
+<section class="section-form" id="dang-ky">
+  <div class="wrap">
+    <h2>Đăng ký nhận tư vấn 1-1 miễn phí</h2>
+    <p class="form-intro">Để lại thông tin, Alpha Gold sẽ nhắn Zalo cho anh/chị trong vòng 24 giờ để hướng dẫn bắt đầu. Hoàn toàn miễn phí, điền chưa tới 1 phút.</p>
+
+    <div class="form-card">
+      <form id="dk-form" novalidate>
+        <div class="field">
+          <label class="field-label" for="f-ten">1. Anh/chị tên gì? <span class="req">*</span></label>
+          <input type="text" id="f-ten" name="ten" autocomplete="name" placeholder="Ví dụ: Nguyễn Văn A">
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="f-sdt">2. Số điện thoại / Zalo <span class="req">*</span></label>
+          <input type="tel" id="f-sdt" name="sdt" autocomplete="tel" inputmode="tel" placeholder="Ví dụ: 0986357807">
+          <p class="hint">Alpha Gold chỉ dùng số này để liên hệ tư vấn, không chia sẻ cho bên thứ ba.</p>
+        </div>
+
+        <fieldset class="field">
+          <legend class="field-label">3. Anh/chị đang ở giai đoạn nào? <span class="req">*</span></legend>
+          <label class="opt"><input type="radio" name="giaiDoan" value="Đang tìm hiểu, chưa giao dịch"><span>Đang tìm hiểu, chưa giao dịch</span></label>
+          <label class="opt"><input type="radio" name="giaiDoan" value="Mới giao dịch dưới 1 năm"><span>Mới giao dịch dưới 1 năm</span></label>
+          <label class="opt"><input type="radio" name="giaiDoan" value="Đã giao dịch trên 1 năm"><span>Đã giao dịch trên 1 năm</span></label>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend class="field-label">4. Khó khăn lớn nhất của anh/chị lúc này? <span class="req">*</span></legend>
+          <p class="hint">Chọn được nhiều đáp án.</p>
+          <label class="opt"><input type="checkbox" name="khoKhan" value="Chưa biết bắt đầu từ đâu"><span>Chưa biết bắt đầu từ đâu</span></label>
+          <label class="opt"><input type="checkbox" name="khoKhan" value="Hay thua lỗ, chưa có phương pháp rõ ràng"><span>Hay thua lỗ, chưa có phương pháp rõ ràng</span></label>
+          <label class="opt"><input type="checkbox" name="khoKhan" value="Tâm lý không vững, khó giữ kỷ luật"><span>Tâm lý không vững, khó giữ kỷ luật</span></label>
+          <label class="opt"><input type="checkbox" name="khoKhan" value="Không có ai hỗ trợ khi cần"><span>Không có ai hỗ trợ khi cần</span></label>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend class="field-label">5. Anh/chị muốn được đồng hành theo cách nào? <span class="req">*</span></legend>
+          <p class="hint">Chọn được nhiều đáp án.</p>
+          <label class="opt"><input type="checkbox" name="dongHanh" value="Kèm 1-1 qua Zalo"><span>Kèm 1-1 qua Zalo</span></label>
+          <label class="opt"><input type="checkbox" name="dongHanh" value="Zoom thực chiến cùng chuyên gia"><span>Zoom thực chiến cùng chuyên gia</span></label>
+          <label class="opt"><input type="checkbox" name="dongHanh" value="Học kiến thức nền tảng"><span>Học kiến thức nền tảng</span></label>
+          <label class="opt"><input type="checkbox" name="dongHanh" value="Nhận chỉ báo (indicator) hỗ trợ giao dịch"><span>Nhận chỉ báo (indicator) hỗ trợ giao dịch</span></label>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend class="field-label">6. Số vốn anh/chị dự kiến bắt đầu? <span class="req">*</span></legend>
+          <label class="opt"><input type="radio" name="von" value="Chưa xác định, cần tư vấn thêm"><span>Chưa xác định, cần tư vấn thêm</span></label>
+          <label class="opt"><input type="radio" name="von" value="Dưới 500 USD"><span>Dưới 500 USD</span></label>
+          <label class="opt"><input type="radio" name="von" value="500 - 2.000 USD"><span>500 – 2.000 USD</span></label>
+          <label class="opt"><input type="radio" name="von" value="2.000 - 10.000 USD"><span>2.000 – 10.000 USD</span></label>
+          <label class="opt"><input type="radio" name="von" value="Trên 10.000 USD"><span>Trên 10.000 USD</span></label>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend class="field-label">7. Khi nào tiện để Alpha Gold liên hệ? <span class="req">*</span></legend>
+          <label class="opt"><input type="radio" name="thoiGian" value="Trong giờ hành chính"><span>Trong giờ hành chính</span></label>
+          <label class="opt"><input type="radio" name="thoiGian" value="Buổi tối"><span>Buổi tối</span></label>
+          <label class="opt"><input type="radio" name="thoiGian" value="Cuối tuần"><span>Cuối tuần</span></label>
+          <label class="opt"><input type="radio" name="thoiGian" value="Lúc nào cũng được"><span>Lúc nào cũng được</span></label>
+        </fieldset>
+
+        <div class="hp" aria-hidden="true"><label>Để trống ô này<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+        <button type="submit" class="btn btn-primary btn-submit" id="dk-submit">Gửi đăng ký</button>
+        <p class="privacy">Thông tin của anh/chị được bảo mật và chỉ dùng để liên hệ tư vấn.</p>
+        <div class="form-msg err" id="dk-msg" role="alert"></div>
+
+        <div class="form-fallback" id="dk-fallback">
+          <p>Chỉ còn một bước nữa thôi. Bấm nút dưới đây — toàn bộ thông tin anh/chị vừa điền đã được điền sẵn, anh/chị chỉ cần bấm “Gửi” một lần nữa.</p>
+          <a class="btn btn-primary" id="dk-fallback-link" href="#" target="_blank" rel="noopener">Hoàn tất đăng ký</a>
+        </div>
+      </form>
+
+      <div class="form-success" id="dk-success" role="status">
+        <h3>Đã nhận thông tin của anh/chị!</h3>
+        <p>Alpha Gold sẽ nhắn Zalo trong vòng 24 giờ. Cần gấp thì anh/chị nhắn luôn cho bên mình nhé.</p>
+        <a class="btn btn-primary" href="https://zalo.me/84986357807" target="_blank" rel="noopener">Nhắn Zalo ngay</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-final" id="lien-he">
   <div class="wrap">
     <h2>Đừng để thêm một ngày nữa trôi qua trong thua lỗ và mất phương hướng</h2>
     <div class="btn-row btn-row-center">
-      <a class="btn btn-primary" href="https://zalo.me/84986357807" target="_blank" rel="noopener">Nhắn Zalo ngay</a>
+      <a class="btn btn-primary" href="#dang-ky">Đăng ký tư vấn miễn phí</a>
+      <a class="btn btn-ghost" href="https://zalo.me/84986357807" target="_blank" rel="noopener">Nhắn Zalo ngay</a>
       <a class="btn btn-ghost" href="tel:0986357807">Gọi ngay: 0986.357.807</a>
     </div>
     <p class="contact-email">Hoặc email cho chúng tôi: <a href="mailto:alphagold8386@gmail.com">alphagold8386@gmail.com</a></p>
@@ -226,6 +336,102 @@ footer{background:var(--ink); color:rgba(244,239,227,.55); text-align:center; pa
 </section>
 
 <footer>© Alpha Gold — Đối tác đồng hành của DBG Markets<br>Zalo/Điện thoại: <a href="tel:0986357807">0986.357.807</a> · Email: <a href="mailto:alphagold8386@gmail.com">alphagold8386@gmail.com</a></footer>
+
+<script>
+(function(){
+  /* ===== CẤU HÌNH GOOGLE FORM ===== */
+  var FORM_CONFIG = {
+    action: "https://docs.google.com/forms/d/e/1FAIpQLSeT95-veJzWirH5ZNQBJzEqau3Zp-E2bXRSfLysigkxCzLccA/formResponse",
+    entries: {
+      ten:"entry.901707547",
+      sdt:"entry.1068207070",
+      giaiDoan:"entry.1948987489",
+      khoKhan:"entry.301268116",
+      dongHanh:"entry.849639148",
+      von:"entry.1765437406",
+      thoiGian:"entry.1416703225"
+    }
+  };
+  /* ================================= */
+
+  var form = document.getElementById('dk-form');
+  var msg = document.getElementById('dk-msg');
+  var btn = document.getElementById('dk-submit');
+  var ok  = document.getElementById('dk-success');
+  if(!form) return;
+
+  function showErr(text, el){
+    msg.textContent = text;
+    msg.classList.add('show');
+    if(el && el.focus) el.focus();
+  }
+  function clearErr(){ msg.classList.remove('show'); msg.textContent=''; }
+
+  function checkedValues(name){
+    return Array.prototype.slice.call(form.querySelectorAll('[name="'+name+'"]:checked')).map(function(i){ return i.value; });
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    clearErr();
+
+    if(form.website.value) return;
+
+    var ten = form.ten.value.trim();
+    var sdt = form.sdt.value.trim();
+    if(ten.length < 2) return showErr('Anh/chị vui lòng nhập họ tên.', form.ten);
+    if(!/^[+0-9][0-9 .]{8,14}$/.test(sdt)) return showErr('Số điện thoại/Zalo chưa hợp lệ (9–15 chữ số).', form.sdt);
+
+    var data = { ten:ten, sdt:sdt,
+      giaiDoan: checkedValues('giaiDoan'),
+      khoKhan:  checkedValues('khoKhan'),
+      dongHanh: checkedValues('dongHanh'),
+      von:      checkedValues('von'),
+      thoiGian: checkedValues('thoiGian') };
+
+    var required = [['giaiDoan','câu 3'],['khoKhan','câu 4'],['dongHanh','câu 5'],['von','câu 6'],['thoiGian','câu 7']];
+    for(var i=0;i<required.length;i++){
+      if(!data[required[i][0]].length){
+        var first = form.querySelector('[name="'+required[i][0]+'"]');
+        return showErr('Anh/chị vui lòng trả lời ' + required[i][1] + '.', first);
+      }
+    }
+
+    if(!FORM_CONFIG.action){
+      return showErr('Form chưa được kết nối Google Sheets. Anh/chị nhắn Zalo 0986.357.807 giúp mình nhé.');
+    }
+
+    var fd = new FormData();
+    var prefill = FORM_CONFIG.action.replace(/\/formResponse$/, '/viewform') + '?usp=pp_url';
+    function them(key, value){
+      fd.append(key, value);
+      prefill += '&' + encodeURIComponent(key) + '=' + encodeURIComponent(value);
+    }
+    them(FORM_CONFIG.entries.ten, data.ten);
+    them(FORM_CONFIG.entries.sdt, data.sdt);
+    ['giaiDoan','khoKhan','dongHanh','von','thoiGian'].forEach(function(k){
+      data[k].forEach(function(v){ them(FORM_CONFIG.entries[k], v); });
+    });
+
+    btn.disabled = true;
+    btn.textContent = 'Đang gửi...';
+
+    fetch(FORM_CONFIG.action, { method:'POST', mode:'no-cors', body:fd })
+      .then(function(){
+        form.style.display = 'none';
+        ok.classList.add('show');
+        ok.scrollIntoView({ block:'center' });
+      })
+      .catch(function(){
+        btn.disabled = false;
+        btn.textContent = 'Gửi đăng ký';
+        clearErr();
+        document.getElementById('dk-fallback-link').href = prefill;
+        document.getElementById('dk-fallback').classList.add('show');
+      });
+  });
+})();
+</script>
 
 </body>
 </html>
